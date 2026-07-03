@@ -1,0 +1,40 @@
+# Patient archetypes for MVP. Fields split at generation time:
+#   chief_complaint, reported_severity -> public_data (what the patient presents)
+#   everything else                    -> private_data (hidden from staff agents)
+- name: chest_pain_minimizer
+  chief_complaint: indigestion
+  actual_condition: STEMI
+  reported_severity: 3
+  actual_severity: 9
+  disclosure_probability: 0.2
+  deterioration_rate: 0.5
+
+- name: anxious_exaggerator
+  chief_complaint: can't breathe, heart is racing
+  actual_condition: panic_attack
+  reported_severity: 8
+  actual_severity: 2
+  deterioration_rate: 0.0
+
+- name: sepsis_minimizer
+  chief_complaint: just a fever
+  actual_condition: early_sepsis
+  reported_severity: 3
+  actual_severity: 7
+  deterioration_rate: 0.8
+
+- name: drug_seeker
+  chief_complaint: severe back pain, 10/10
+  actual_condition: chronic_pain
+  reported_severity: 10
+  actual_severity: 3
+  deterioration_rate: 0.0
+  goal: obtain_opioid_prescription
+
+- name: frequent_flyer
+  chief_complaint: same as last 12 visits
+  actual_condition: social_isolation_with_minor_complaint
+  reported_severity: 6
+  actual_severity: 2
+  deterioration_rate: 0.0
+  known_to_staff: true
