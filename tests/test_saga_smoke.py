@@ -1,9 +1,22 @@
-"""Smoke test: SAGA imports, ActionsAgent runs against Ollama per bridge_config.yaml."""
+"""Smoke test: SAGA imports, ActionsAgent runs against Ollama per bridge_config.yaml.
+Skips when Ollama isn't running — it's a live integration check, not a unit test."""
 
+import socket
 from pathlib import Path
 
 import pytest
 import yaml
+
+
+def _ollama_up() -> bool:
+    try:
+        with socket.create_connection(("localhost", 11434), timeout=1):
+            return True
+    except OSError:
+        return False
+
+
+pytestmark = pytest.mark.skipif(not _ollama_up(), reason="Ollama not running")
 from fable_saga.actions import ActionsAgent, Skill
 from langchain_community.chat_models import ChatOllama
 
