@@ -65,7 +65,14 @@ runner = Runner()
 
 @app.get("/", response_class=HTMLResponse)
 async def index() -> str:
-    return (ROOT / "dashboard" / "templates" / "dashboard.html").read_text()
+    import os
+
+    llm_cfg = yaml.safe_load((ROOT / "config" / "bridge_config.yaml").read_text())["llm"]
+    provider = os.environ.get("LLM_PROVIDER", llm_cfg["provider"])
+    model = os.environ.get("LLM_MODEL", llm_cfg["model"])
+    label = f"{model} {'local' if provider == 'ollama' else 'via ' + provider}"
+    page = (ROOT / "dashboard" / "templates" / "dashboard.html").read_text()
+    return page.replace("{{LLM_LABEL}}", html.escape(label))
 
 
 @app.post("/control/start", response_class=HTMLResponse)
