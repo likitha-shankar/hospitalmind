@@ -1,0 +1,27 @@
+[project]
+name = "hospitalmind"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "l-shankar",email = "likithashankar14@gmail.com"}
+]
+requires-python = "~3.11"
+dependencies = [
+    "fable-saga @ git+https://github.com/fablestudio/fable-saga.git",
+    "fastapi (>=0.139.0,<0.140.0)",
+    "uvicorn (>=0.49.0,<0.50.0)"
+]
+
+
+[tool.poetry]
+packages = [{ include = "bridge" }, { include = "agents" }, { include = "analytics" }, { include = "dashboard" }]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "pytest (>=9.1.1,<10.0.0)",
+    "pytest-asyncio (>=1.4.0,<2.0.0)"
+]

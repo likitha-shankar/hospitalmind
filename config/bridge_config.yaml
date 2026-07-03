@@ -1,0 +1,9 @@
+llm:
+  provider: ollama          # ollama available on this machine; swap to openai for demo runs
+  model: llama3.2
+  base_url: http://localhost:11434
+  temperature: 0.3        # llama3.2 leaves parameters null at higher temps
+  format: json              # forces valid JSON out of llama3.2; SAGA parses response with strict json.loads
+  # fallback (unused while ollama present): provider openai, model gpt-4o-mini,
+  # api key from env var OPENAI_API_KEY — never hardcode it here
+debug_prompt: false
