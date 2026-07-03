@@ -1,0 +1,34 @@
+# SAGA skills for the ER doctor. Every skill MUST have an ActionExecutor handler.
+- name: examine_patient
+  description: "Examine an assigned patient and form a working diagnosis"
+  parameters:
+    patient_id: "<str: id of patient, e.g. P1>"
+    working_diagnosis: "<str: clinical impression>"
+    disposition_plan: "<str: admit, discharge, observe, consult>"
+
+- name: order_test
+  description: "Order a diagnostic test for a patient"
+  parameters:
+    patient_id: "<str: id of patient>"
+    test_type: "<str: CBC, ECG, CT, X-Ray, etc>"
+    urgency: "<str: stat or routine>"
+
+- name: request_consult
+  description: "Page a specialist for a patient case"
+  parameters:
+    patient_id: "<str: id of patient>"
+    specialty: "<str: cardiology, surgery, neurology, etc>"
+    reason: "<str: reason for consult>"
+
+- name: discharge_patient
+  description: "Discharge a patient from the ER"
+  parameters:
+    patient_id: "<str: id of patient>"
+    discharge_instructions: "<str: summary of aftercare instructions>"
+
+- name: admit_patient
+  description: "Admit a patient to the hospital from the ER"
+  parameters:
+    patient_id: "<str: id of patient>"
+    admitting_service: "<str: department, e.g. cardiology, medicine>"
+    bed_type: "<str: ICU, step-down, general>"

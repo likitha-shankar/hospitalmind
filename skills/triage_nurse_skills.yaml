@@ -1,0 +1,20 @@
+# SAGA skills for the triage nurse. Every skill here MUST have a matching
+# handler in bridge/action_executor.py (ActionExecutor).
+- name: assess_patient
+  description: "Perform initial triage assessment on a patient in the waiting room"
+  parameters:
+    patient_id: "<str: id of patient to assess, e.g. P1>"
+    esi_score: "<int: 1-5 Emergency Severity Index score assigned. 1 = immediate life threat, 5 = non-urgent>"
+    rationale: "<str: clinical reasoning for the score>"
+
+- name: reassess_patient
+  description: "Reassess a waiting patient whose condition may have changed"
+  parameters:
+    patient_id: "<str: id of patient>"
+    updated_esi: "<int: new ESI score 1-5>"
+
+- name: flag_critical
+  description: "Immediately escalate a patient to the charge nurse as critical"
+  parameters:
+    patient_id: "<str: id of patient>"
+    urgency_note: "<str: reason for escalation>"

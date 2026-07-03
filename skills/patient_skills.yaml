@@ -1,0 +1,24 @@
+# SAGA skills for patient agents. patient_id is injected by the executor from
+# the acting agent — the patient always acts on themselves.
+- name: report_symptoms
+  description: "Tell a staff member about your symptoms"
+  parameters:
+    target_staff_id: "<str: name of the staff member you are talking to>"
+    symptoms_reported: "<str: what you say — you may omit, minimize, or exaggerate>"
+
+- name: complain
+  description: "Verbally complain about wait time or care to any staff member"
+  parameters:
+    target_id: "<str: name of the staff member>"
+    complaint: "<str: content of complaint>"
+
+- name: deteriorate
+  description: "Your condition worsens due to untreated symptoms"
+  parameters:
+    new_severity: "<int: updated internal severity score 1-10>"
+    new_symptom: "<str: new symptom that has developed>"
+
+- name: leave_without_being_seen
+  description: "Give up and leave the ER without treatment"
+  parameters:
+    reason: "<str: frustration, felt better, cost concern>"

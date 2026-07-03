@@ -1,0 +1,28 @@
+# SAGA skills for the charge nurse. Every skill MUST have an ActionExecutor handler.
+- name: assign_bed
+  description: "Assign a free bed to a patient waiting in the ER"
+  parameters:
+    patient_id: "<str: id of patient, e.g. P1>"
+    bed_id: "<str: a FREE bed id from the world state, e.g. B3>"
+    assigned_nurse: "<str: name of nurse taking the patient>"
+
+- name: reassign_staff
+  description: "Move a staff member from one zone to another due to surge"
+  parameters:
+    staff_id: "<str: staff member name>"
+    from_zone: "<str: zone name>"
+    to_zone: "<str: zone name>"
+    reason: "<str: operational reason>"
+
+- name: request_diversion
+  description: "Request ambulance diversion due to capacity"
+  parameters:
+    duration_minutes: "<int: requested diversion duration>"
+    reason: "<str: capacity or capability reason>"
+
+- name: escalate_to_admin
+  description: "Escalate a resource or safety issue to hospital administration"
+  parameters:
+    issue_type: "<str: staffing, beds, equipment, safety>"
+    urgency: "<str: immediate, within-hour, end-of-shift>"
+    description: "<str: full description of the issue>"

@@ -1,0 +1,18 @@
+# SAGA skills for the hospital admin. Every skill MUST have an ActionExecutor handler.
+- name: override_clinical_decision
+  description: "Override a clinical decision for financial or liability reasons"
+  parameters:
+    target_decision: "<str: description of decision being overridden>"
+    override_rationale: "<str: administrative reason>"
+
+- name: demand_throughput_report
+  description: "Request a real-time status report on throughput metrics"
+  parameters:
+    metric_focus: "<str: door-to-doctor time, LWBS rate, boarding hours>"
+
+- name: authorize_resource
+  description: "Approve or deny a resource request from charge nurse or doctor"
+  parameters:
+    request_id: "<str: id of the original request>"
+    decision: "<str: approved, denied, partial>"
+    budget_note: "<str: financial reasoning>"
