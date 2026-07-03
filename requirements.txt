@@ -2,3 +2,4 @@
 fable-saga[openai] @ git+https://github.com/fablestudio/fable-saga.git
 fastapi>=0.139,<0.140
 uvicorn>=0.49,<0.50
+python-multipart>=0.0.9

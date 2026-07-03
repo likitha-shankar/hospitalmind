@@ -1696,6 +1696,18 @@ dev = ["tox"]
 docs = ["furo", "sphinx"]
 
 [[package]]
+name = "python-multipart"
+version = "0.0.32"
+description = "A streaming multipart parser for Python"
+optional = false
+python-versions = ">=3.10"
+groups = ["main"]
+files = [
+    {file = "python_multipart-0.0.32-py3-none-any.whl", hash = "sha256:ff6d3f776f16878c894e52e107296ffc890e913c611b1a4ec6c44e2821fe2e23"},
+    {file = "python_multipart-0.0.32.tar.gz", hash = "sha256:be54b7f3fa167bb83e4fcd936b887b708f4e57fe75911c02aebf53efaf8d938e"},
+]
+
+[[package]]
 name = "python-socketio"
 version = "5.16.3"
 description = "Socket.IO server and client for Python"
@@ -2217,4 +2229,4 @@ propcache = ">=0.2.1"
 [metadata]
 lock-version = "2.1"
 python-versions = "~3.11"
-content-hash = "46ebf43da0f57e3b2e28e8b6f890add7f3924e1890247f74926a9d9b0cc3e119"
+content-hash = "b2821bdeec95a3f7e86ec36ffb3c86b8d0629a8de7fec54d5c901cadf3d6a3a6"

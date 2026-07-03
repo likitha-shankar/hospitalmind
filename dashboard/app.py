@@ -10,7 +10,7 @@ import html
 from pathlib import Path
 
 import yaml
-from fastapi import FastAPI
+from fastapi import FastAPI, Form
 from fastapi.responses import HTMLResponse
 
 from analytics.metrics_collector import collect
@@ -39,10 +39,10 @@ class Runner:
             return "not started"
         return "paused" if self.paused else "running"
 
-    def start(self) -> None:
+    def start(self, api_key: str | None = None) -> None:
         if self.task and not self.task.done():
             return
-        self.sim = Simulation(llm=make_llm(), sim_config=SIM_CONFIG)
+        self.sim = Simulation(llm=make_llm(api_key=api_key), sim_config=SIM_CONFIG)
         self.feed = []
         self.paused = False
         self.task = asyncio.create_task(self._loop())
@@ -76,8 +76,8 @@ async def index() -> str:
 
 
 @app.post("/control/start", response_class=HTMLResponse)
-async def control_start() -> str:
-    runner.start()
+async def control_start(api_key: str = Form("")) -> str:
+    runner.start(api_key.strip() or None)
     return await state()
 
 
